@@ -89,7 +89,7 @@ export default function Home() {
     try {
       const allowRegistration = config.get("share.allowRegistration");
       setSignupEnabled(allowRegistration !== false);
-    } catch (error) {
+    } catch {
       setSignupEnabled(true);
     }
   }, [config]);

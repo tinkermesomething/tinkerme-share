@@ -5,12 +5,13 @@
     "eslint:recommended",
     "prettier"
   ],
-  "plugins": ["react"],
+  "plugins": ["react", "@typescript-eslint"],
   "rules": {
     "quotes": ["warn", "double", { "allowTemplateLiterals": true }],
     "react-hooks/exhaustive-deps": ["off"],
     "import/no-anonymous-default-export": ["off"],
-    "no-unused-vars": ["warn"],
+    "no-unused-vars": ["off"],
+    "@typescript-eslint/no-unused-vars": ["warn"],
     "react/no-unescaped-entities": ["off"],
     "@next/next/no-img-element": ["off"]
   }

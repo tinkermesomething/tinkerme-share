@@ -47,7 +47,7 @@ const refreshAccessToken = async () => {
     ) {
       await api.post("/auth/token");
     }
-  } catch (e) {
+  } catch {
     console.info("Refresh token invalid or expired");
   }
 };
