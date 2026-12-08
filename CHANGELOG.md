@@ -1,4 +1,4 @@
-## Unreleased
+## [1.16.2](https://github.com/tinkermesomething/tinkerme-share/compare/v1.16.1...v1.16.2) (2026-12-08)
 
 ### Security
 
