@@ -8,13 +8,16 @@ on:
     tags:
       - "v*"
 
+permissions:
+  contents: read
+
 jobs:
   system-tests:
     timeout-minutes: 15
     runs-on: ubuntu-latest
-    container: node:22
+    container: node:24
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Install Dependencies
         working-directory: ./backend
         run: npm install

@@ -298,6 +298,9 @@ export class S3FileService {
   }
 
   getZip(shareId: string) {
+    // The body is wrapped in try/catch and rejects explicitly, so the async
+    // executor can't swallow errors.
+    // eslint-disable-next-line no-async-promise-executor
     return new Promise<Readable>(async (resolve, reject) => {
       const s3Instance = this.getS3Instance();
       const bucketName = this.config.get("s3.bucketName");
@@ -336,8 +339,6 @@ export class S3FileService {
           );
         }
 
-        let filesAdded = 0;
-
         const processNextFile = async (index: number) => {
           if (index >= fileKeys.length) {
             archive.finalize();
@@ -359,7 +360,6 @@ export class S3FileService {
               const fileStream = response.Body;
 
               fileStream.on("end", () => {
-                filesAdded++;
                 processNextFile(index + 1);
               });
 
