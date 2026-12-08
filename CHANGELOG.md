@@ -1,3 +1,24 @@
+## Unreleased
+
+### Security
+
+* **backend:** file get/remove (local and S3) only resolve files inside the authorised share
+* **backend:** each share keeps the storage backend it was created with; toggling S3 no longer sends remove, zip and delete to the wrong backend
+* **backend:** ClamAV scan no longer crashes on unfinished uploads
+* **backend:** honour `TRUST_PROXY` instead of always trusting `X-Forwarded-For`
+
+### Dependencies
+
+* update within semver ranges; critical `cross-spawn` advisory resolved
+* remove unused `rimraf`
+
+### CI
+
+* new `ci.yml`: lint, typecheck, tests, build; fails on critical `npm audit` findings
+* GitHub Actions pinned to commit SHAs
+* Node 24 LTS for CI and Docker image
+* fix backend lint (flat config) and frontend lint (TypeScript `no-unused-vars`)
+
 ## [1.16.1](https://github.com/tinkermesomething/tinkerme-share/compare/v1.16.0...v1.16.1) (2026-10-27)
 
 ### Security
