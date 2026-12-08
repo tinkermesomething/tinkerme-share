@@ -52,9 +52,10 @@ export class ClamScanService {
           return { isInfected: false };
         });
 
-      const fileName = (
-        await this.prisma.file.findUnique({ where: { id: fileId } })
-      ).name;
+      // Unfinished uploads (.tmp-chunk) have no DB row yet
+      const fileName =
+        (await this.prisma.file.findUnique({ where: { id: fileId } }))?.name ??
+        fileId;
 
       if (isInfected) {
         infectedFiles.push({ id: fileId, name: fileName });

@@ -19,6 +19,7 @@ import {
   LOG_LEVEL_DEFAULT,
   LOG_LEVEL_ENV,
 } from "./constants";
+import { resolveTrustProxy } from "./utils/trustProxy.util";
 
 function generateNestJsLogLevels(): LogLevel[] {
   if (LOG_LEVEL_ENV) {
@@ -56,7 +57,7 @@ async function bootstrap() {
   });
 
   app.use(cookieParser());
-  app.set("trust proxy", true);
+  app.set("trust proxy", resolveTrustProxy());
 
   await fs.promises.mkdir(`${DATA_DIRECTORY}/uploads/_temp`, {
     recursive: true,

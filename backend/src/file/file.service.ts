@@ -72,6 +72,16 @@ export class FileService {
       : this.localFileService;
   }
 
+  // A share keeps the storage provider it was created with, even if the
+  // admin toggles S3 later. Fall back to the config if the share is gone.
+  private async getStorageServiceForShare(shareId: string) {
+    const share = await this.prisma.share.findUnique({
+      where: { id: shareId },
+      select: { storageProvider: true },
+    });
+    return this.getStorageService(share?.storageProvider ?? undefined);
+  }
+
   async create(
     data: string,
     chunk: { index: number; total: number },
@@ -81,7 +91,7 @@ export class FileService {
     },
     shareId: string,
   ) {
-    const storageService = this.getStorageService();
+    const storageService = await this.getStorageServiceForShare(shareId);
     const sanitizedFile = {
       ...file,
       name: sanitizeFileName(file.name),
@@ -90,25 +100,22 @@ export class FileService {
   }
 
   async get(shareId: string, fileId: string): Promise<File> {
-    const share = await this.prisma.share.findFirst({
-      where: { id: shareId },
-    });
-    const storageService = this.getStorageService(share.storageProvider);
+    const storageService = await this.getStorageServiceForShare(shareId);
     return storageService.get(shareId, fileId);
   }
 
   async remove(shareId: string, fileId: string) {
-    const storageService = this.getStorageService();
+    const storageService = await this.getStorageServiceForShare(shareId);
     return storageService.remove(shareId, fileId);
   }
 
   async deleteAllFiles(shareId: string) {
-    const storageService = this.getStorageService();
+    const storageService = await this.getStorageServiceForShare(shareId);
     return storageService.deleteAllFiles(shareId);
   }
 
   async getZip(shareId: string): Promise<Readable> {
-    const storageService = this.getStorageService();
+    const storageService = await this.getStorageServiceForShare(shareId);
     return await storageService.getZip(shareId);
   }
 

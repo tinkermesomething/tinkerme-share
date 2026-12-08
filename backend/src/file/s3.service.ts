@@ -167,9 +167,14 @@ export class S3FileService {
   }
 
   async get(shareId: string, fileId: string): Promise<File> {
-    const fileName = (
-      await this.prisma.file.findUnique({ where: { id: fileId } })
-    ).name;
+    // Scope to the share: the guard only authorised access to this share.
+    const fileMetaData = await this.prisma.file.findFirst({
+      where: { id: fileId, shareId },
+    });
+
+    if (!fileMetaData) throw new NotFoundException("File not found");
+
+    const fileName = fileMetaData.name;
 
     const s3Instance = this.getS3Instance();
     const key = `${this.getS3Path()}${shareId}/${fileName}`;
@@ -188,7 +193,7 @@ export class S3FileService {
         shareId: shareId,
         createdAt: response.LastModified || new Date(),
         mimeType:
-          mime.contentType(fileId.split(".").pop()) ||
+          mime.contentType(fileName.split(".").pop()) ||
           "application/octet-stream",
       },
       file: response.Body as Readable,
@@ -196,8 +201,8 @@ export class S3FileService {
   }
 
   async remove(shareId: string, fileId: string) {
-    const fileMetaData = await this.prisma.file.findUnique({
-      where: { id: fileId },
+    const fileMetaData = await this.prisma.file.findFirst({
+      where: { id: fileId, shareId },
     });
 
     if (!fileMetaData) throw new NotFoundException("File not found");
