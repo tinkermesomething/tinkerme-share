@@ -54,5 +54,8 @@
   "overrides": {
     "postcss": "^8.5.23",
     "serialize-javascript": "^7.1.4"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

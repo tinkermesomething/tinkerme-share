@@ -20,3 +20,7 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
+    ignore:
+      # Stay on the even-numbered LTS line. Bump Node by hand.
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]

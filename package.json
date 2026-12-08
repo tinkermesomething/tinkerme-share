@@ -15,5 +15,8 @@
   "prettier": {
     "singleQuote": false,
     "trailingComma": "all"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
