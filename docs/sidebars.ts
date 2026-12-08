@@ -60,11 +60,6 @@ const sidebars: SidebarsConfig = {
         },
       ],
     },
-    {
-      type: "link",
-      label: "Discord",
-      href: "https://discord.gg/HutpbfB59Q",
-    },
   ],
 };
 
