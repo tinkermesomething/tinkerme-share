@@ -8,6 +8,7 @@ import { Request } from "express";
 import { ConfigService } from "src/config/config.service";
 import { PrismaService } from "src/prisma/prisma.service";
 import { JwtGuard } from "../../auth/guard/jwt.guard";
+import { getShareId } from "src/utils/params.util";
 
 @Injectable()
 export class ShareOwnerGuard extends JwtGuard {
@@ -20,12 +21,7 @@ export class ShareOwnerGuard extends JwtGuard {
 
   async canActivate(context: ExecutionContext) {
     const request: Request = context.switchToHttp().getRequest();
-    const shareId = Object.prototype.hasOwnProperty.call(
-      request.params,
-      "shareId",
-    )
-      ? request.params.shareId
-      : request.params.id;
+    const shareId = getShareId(request);
 
     const share = await this.prisma.share.findUnique({
       where: { id: shareId },
